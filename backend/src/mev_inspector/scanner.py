@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import os
 import time
 
 import httpx
@@ -11,7 +12,7 @@ from mev_inspector.models import Block, Transaction
 
 logger = logging.getLogger(__name__)
 
-BASE_RPC = "https://mainnet.base.org"
+BASE_RPC = os.environ.get("BASE_HTTP_URL", "https://base.llamarpc.com")
 
 # Known DEX router/pool addresses on Base (used for swap detection heuristic)
 KNOWN_DEX_ROUTERS: set[str] = {
